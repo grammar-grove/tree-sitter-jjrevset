@@ -1,0 +1,83 @@
+==================
+Parent and child operators
+==================
+
+@-+
+
+---
+
+(source_file
+  (program
+    (expression
+      (primary
+        (at_op))
+      (parents_op)
+      (children_op))))
+
+==================
+Range, union and function call
+==================
+
+trunk()..@ | mine()
+
+---
+
+(source_file
+  (program
+    (expression
+      (primary
+        (function
+          (strict_identifier)))
+      (range_op)
+      (primary
+        (at_op))
+      (union_op)
+      (primary
+        (function
+          (strict_identifier))))))
+
+==================
+Function arguments, keyword argument and string pattern
+==================
+
+ancestors(@, depth=3, author:"alice")
+
+---
+
+(source_file
+  (program
+    (expression
+      (primary
+        (function
+          (strict_identifier)
+          (function_arguments
+            (expression
+              (primary
+                (at_op)))
+            (keyword_argument
+              (strict_identifier)
+              (expression
+                (primary
+                  (identifier))))
+            (expression
+              (primary
+                (string_pattern
+                  (strict_identifier)
+                  (pattern_kind_op)
+                  (string_literal))))))))))
+
+==================
+Negated parent expression
+==================
+
+~@-
+
+---
+
+(source_file
+  (program
+    (expression
+      (negate_op)
+      (primary
+        (at_op))
+      (parents_op))))
