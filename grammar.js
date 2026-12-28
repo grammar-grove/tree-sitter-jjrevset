@@ -12,23 +12,13 @@ export default grammar({
 
   rules: {
     // TODO: add the actual grammar rules
-    source_file: ($) =>
-      choice(
-        seq("'''", $.program, "'''"),
-        seq('"""', $.program, '"""'),
-        $.program,
-      ),
+    source_file: ($) => choice(seq("'''", $.program, "'''"), seq('"""', $.program, '"""'), $.program),
 
     program: ($) => seq(optional($.program_modifier), $.expression),
-    program_modifier: ($) =>
-      prec(10, seq($.strict_identifier, $.pattern_kind_op)),
+    program_modifier: ($) => prec(10, seq($.strict_identifier, $.pattern_kind_op)),
 
     expression: ($) =>
-      seq(
-        repeat($.negate_op),
-        $._range_expression,
-        repeat(seq($._infix_op, repeat($.negate_op), $._range_expression)),
-      ),
+      seq(repeat($.negate_op), $._range_expression, repeat(seq($._infix_op, repeat($.negate_op), $._range_expression))),
 
     _range_expression: ($) =>
       choice(
@@ -39,8 +29,7 @@ export default grammar({
         $._range_all_ops,
       ),
 
-    _neighbors_expression: ($) =>
-      seq($.primary, repeat(choice($.parents_op, $.children_op))),
+    _neighbors_expression: ($) => seq($.primary, repeat(choice($.parents_op, $.children_op))),
 
     primary: ($) =>
       choice(
@@ -53,14 +42,11 @@ export default grammar({
         $.at_op,
       ),
 
-    string_pattern: ($) =>
-      seq($.strict_identifier, $.pattern_kind_op, $._symbol),
+    string_pattern: ($) => seq($.strict_identifier, $.pattern_kind_op, $._symbol),
 
-    function: ($) =>
-      seq($.strict_identifier, "(", optional($.function_arguments), ")"),
+    function: ($) => seq($.strict_identifier, "(", optional($.function_arguments), ")"),
     function_name: (_) => /[a-zA-Z_][a-zA-Z0-9_]*/,
-    function_arguments: ($) =>
-      seq($._argument, repeat(seq(",", $._argument)), optional(",")),
+    function_arguments: ($) => seq($._argument, repeat(seq(",", $._argument)), optional(",")),
     _argument: ($) => choice($.keyword_argument, $.expression),
     keyword_argument: ($) => seq($.strict_identifier, "=", $.expression),
 
@@ -93,8 +79,7 @@ export default grammar({
     string_literal: (_) => /"([^"\\]*(\\.[^"\\]*)*)"/,
     raw_string_literal: (_) => /'[^']*'/,
 
-    _symbol: ($) =>
-      choice($.identifier, $.string_literal, $.raw_string_literal),
+    _symbol: ($) => choice($.identifier, $.string_literal, $.raw_string_literal),
     strict_identifier: (_) => /[a-zA-Z0-9_\/][a-zA-Z0-9_\/+.-]*/,
     identifier: (_) => /[a-zA-Z0-9_\/][a-zA-Z0-9_\/+.-]*/,
   },

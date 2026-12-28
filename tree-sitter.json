@@ -5,9 +5,8 @@
       "name": "jjrevset",
       "camelcase": "JjRevset",
       "scope": "jj.revset",
-      "file-types": [
-        "jjrevset"
-      ],
+      "path": ".",
+      "file-types": ["jjrevset"],
       "injection-regex": "^jjrevset$",
       "class-name": "TreeSitterJjRevset"
     }
@@ -23,16 +22,7 @@
       }
     ],
     "links": {
-      "repository": "https://github.com/bryceberger/tree-siter-jjrevset"
+      "repository": "https://github.com/grammar-grove/tree-sitter-jjrevset"
     }
-  },
-  "bindings": {
-    "c": true,
-    "go": true,
-    "node": true,
-    "python": true,
-    "rust": true,
-    "swift": true,
-    "zig": false
   }
 }
